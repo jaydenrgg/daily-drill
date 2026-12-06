@@ -4,7 +4,7 @@
 
 Daily Drill is an iOS and Android app built with React Native and Expo. Every day it serves the same five-question drill to every user: three mental-arithmetic warm-ups that get harder, then two real interview-style questions. Finish it to keep your streak alive, and a daily reminder nudges you if you haven't.
 
-![CI](https://github.com/OWNER/daily-drill/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/jaydenrgg/daily-drill/actions/workflows/ci.yml/badge.svg)
 
 ## Features
 
@@ -20,7 +20,7 @@ Daily Drill is an iOS and Android app built with React Native and Expo. Every da
 1. Install **Expo Go** from the App Store or Google Play.
 2. On a computer with Node 22 or later:
    ```bash
-   git clone https://github.com/OWNER/daily-drill.git
+   git clone https://github.com/jaydenrgg/daily-drill.git
    cd daily-drill
    npm install
    npx expo start --tunnel
