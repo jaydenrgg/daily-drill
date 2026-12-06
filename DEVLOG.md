@@ -2,6 +2,20 @@
 
 Short notes on what changed, what I decided, and what I learned. Newest first.
 
+## 2026-12-06: Profiles, levels and a fairer daily drill
+
+**Built**
+
+- First-launch profile: name, goal and level. Goal orders the practice packs, and level filters difficulty everywhere.
+- Optional email and password accounts with Supabase Auth. The app still works offline without them.
+- Rebuilt the daily drill around arithmetic, problem solving and game theory, with 29 new questions.
+
+**Decisions**
+
+- Dropped finance and software questions from the daily drill. Everyone does it, and not everyone knows what NPV or a heap is.
+- Daily questions walk through a fixed shuffle of the pool, so nothing repeats until every question has been seen.
+- Accounts are optional, so a new user can start a drill within seconds of opening the app.
+
 ## 2026-12-06: MVP
 
 **Built**

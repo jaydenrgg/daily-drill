@@ -1,16 +1,21 @@
 import { useState } from 'react';
 import { Alert, Platform, StyleSheet, Switch, Text, View } from 'react-native';
 
+import { AccountForm } from '@/components/AccountForm';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
+import { ChoiceList } from '@/components/ChoiceList';
 import { Screen } from '@/components/Screen';
+import { TextField } from '@/components/TextField';
 import { toDateKey } from '@/lib/dates';
 import {
   cancelReminders,
   requestReminderPermission,
   scheduleDailyReminder,
 } from '@/lib/notifications';
+import { GOALS, LEVELS, validateName, type Profile } from '@/lib/profile';
 import { displayedStreak } from '@/lib/streak';
+import { accountsEnabled, signOut, syncProfile } from '@/lib/supabase';
 import { useAppData } from '@/state/AppDataContext';
 import { colors, spacing } from '@/theme';
 
@@ -20,7 +25,9 @@ function formatTime(hour: number, minute: number): string {
 }
 
 export default function SettingsScreen() {
-  const { data, updateSettings, resetProgress } = useAppData();
+  const { data, updateSettings, resetProgress, saveProfile } = useAppData();
+  const profile = data.profile;
+  const [name, setName] = useState(profile?.name ?? '');
   const { reminderEnabled, reminderHour, reminderMinute } = data.settings;
   const [error, setError] = useState<string | null>(null);
   const streak = displayedStreak(data.streak, toDateKey(new Date()));
@@ -54,6 +61,13 @@ export default function SettingsScreen() {
     apply(reminderEnabled, Math.floor(total / 60), total % 60);
   };
 
+  const editProfile = (patch: Partial<Profile>) => {
+    if (!profile) return;
+    const next = { ...profile, ...patch };
+    saveProfile(next);
+    syncProfile(next).catch(() => {});
+  };
+
   const confirmReset = () => {
     const run = () => resetProgress();
     if (Platform.OS === 'web') return run();
@@ -66,6 +80,57 @@ export default function SettingsScreen() {
   return (
     <Screen>
       <Text style={styles.h1}>Settings</Text>
+
+      {profile ? (
+        <Card style={styles.card}>
+          <Text style={styles.label}>Profile</Text>
+          <TextField
+            label="Name"
+            value={name}
+            onChangeText={setName}
+            onEndEditing={() => {
+              if (!validateName(name)) editProfile({ name: name.trim() });
+              else setName(profile.name);
+            }}
+          />
+          <Text style={styles.subLabel}>Goal</Text>
+          <ChoiceList
+            options={GOALS}
+            value={profile.goal}
+            onChange={(goal) => editProfile({ goal })}
+          />
+          <Text style={styles.subLabel}>Level</Text>
+          <ChoiceList
+            options={LEVELS}
+            value={profile.level}
+            onChange={(level) => editProfile({ level })}
+          />
+        </Card>
+      ) : null}
+
+      {profile && accountsEnabled ? (
+        <Card style={styles.card}>
+          <Text style={styles.label}>Account</Text>
+          {profile.email ? (
+            <>
+              <Text style={styles.muted}>Signed in as {profile.email}</Text>
+              <Button
+                label="Sign out"
+                variant="secondary"
+                onPress={async () => {
+                  await signOut().catch(() => {});
+                  saveProfile({ ...profile, email: undefined });
+                }}
+              />
+            </>
+          ) : (
+            <>
+              <Text style={styles.muted}>Sign in to keep your profile if you change phones.</Text>
+              <AccountForm profile={profile} onSignedIn={(email) => editProfile({ email })} />
+            </>
+          )}
+        </Card>
+      ) : null}
 
       <Card style={styles.card}>
         <View style={styles.row}>
@@ -102,6 +167,7 @@ const styles = StyleSheet.create({
   card: { gap: spacing.md },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   label: { color: colors.text, fontSize: 17, fontWeight: '600' },
+  subLabel: { color: colors.muted, fontSize: 13, fontWeight: '600' },
   time: { color: colors.text, fontSize: 24, fontWeight: '700', fontVariant: ['tabular-nums'] },
   muted: { color: colors.muted, fontSize: 14, lineHeight: 20 },
   error: { color: colors.danger, fontSize: 14 },

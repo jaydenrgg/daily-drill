@@ -17,7 +17,8 @@ import { colors, spacing } from '@/theme';
 export default function TodayScreen() {
   const { data, loaded, completeDaily } = useAppData();
   const today = toDateKey(new Date());
-  const questions = useMemo(() => buildDailyDrill(today), [today]);
+  const level = data.profile?.level ?? 'intermediate';
+  const questions = useMemo(() => buildDailyDrill(today, level), [today, level]);
   const [results, setResults] = useState<AttemptResult[] | null>(null);
 
   if (!loaded) return <Screen>{null}</Screen>;
@@ -40,7 +41,7 @@ export default function TodayScreen() {
 
   return (
     <Screen>
-      <Text style={styles.h1}>Daily Drill</Text>
+      <Text style={styles.h1}>{data.profile ? `Hi, ${data.profile.name}` : 'Daily Drill'}</Text>
       <StreakBanner streak={streak} best={data.streak.best} />
 
       {results !== null ? (
@@ -64,8 +65,8 @@ export default function TodayScreen() {
         <Card style={styles.startCard}>
           <Text style={styles.cardTitle}>Today&apos;s five</Text>
           <Text style={styles.muted}>
-            Three mental-math warm-ups, then two interview questions. Everyone gets the same set
-            today.
+            Three mental-math warm-ups, one problem-solving question and one game theory question.
+            Everyone at your level gets the same set today.
           </Text>
           <Button label="Start" onPress={() => setResults([])} testID="start-daily" />
         </Card>
