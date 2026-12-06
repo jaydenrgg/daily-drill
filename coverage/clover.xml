@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<coverage generated="1796551721215" clover="3.2.0">
+  <project timestamp="1796551721215" name="All files">
+    <metrics statements="171" coveredstatements="154" conditionals="109" coveredconditionals="92" methods="59" coveredmethods="50" elements="339" coveredelements="296" complexity="0" loc="171" ncloc="171" packages="3" files="12" classes="12"/>
+    <package name="components">
+      <metrics statements="21" coveredstatements="19" conditionals="40" coveredconditionals="32" methods="8" coveredmethods="5"/>
+      <file name="QuestionCard.tsx" path="/home/user/daily-drill/src/components/QuestionCard.tsx">
+        <metrics statements="21" coveredstatements="19" conditionals="40" coveredconditionals="32" methods="8" coveredmethods="5"/>
+        <line num="27" count="8" type="stmt"/>
+        <line num="28" count="8" type="stmt"/>
+        <line num="29" count="8" type="stmt"/>
+        <line num="30" count="8" type="cond" truecount="2" falsecount="0"/>
+        <line num="32" count="8" type="cond" truecount="1" falsecount="0"/>
+        <line num="33" count="3" type="cond" truecount="1" falsecount="1"/>
+        <line num="34" count="3" type="cond" truecount="3" falsecount="1"/>
+        <line num="35" count="3" type="cond" truecount="2" falsecount="0"/>
+        <line num="36" count="3" type="stmt"/>
+        <line num="37" count="3" type="cond" truecount="1" falsecount="1"/>
+        <line num="38" count="3" type="stmt"/>
+        <line num="42" count="3" type="cond" truecount="2" falsecount="0"/>
+        <line num="43" count="1" type="stmt"/>
+        <line num="45" count="2" type="stmt"/>
+        <line num="49" count="8" type="stmt"/>
+        <line num="51" count="8" type="stmt"/>
+        <line num="81" count="0" type="stmt"/>
+        <line num="93" count="3" type="stmt"/>
+        <line num="97" count="0" type="cond" truecount="2" falsecount="0"/>
+        <line num="107" count="1" type="stmt"/>
+        <line num="114" count="1" type="stmt"/>
+      </file>
+    </package>
+    <package name="lib">
+      <metrics statements="146" coveredstatements="131" conditionals="63" coveredconditionals="54" methods="50" coveredmethods="44"/>
+      <file name="answers.ts" path="/home/user/daily-drill/src/lib/answers.ts">
+        <metrics statements="24" coveredstatements="24" conditionals="28" coveredconditionals="27" methods="4" coveredmethods="4"/>
+        <line num="14" count="93" type="stmt"/>
+        <line num="18" count="93" type="cond" truecount="2" falsecount="0"/>
+        <line num="20" count="88" type="stmt"/>
+        <line num="21" count="88" type="cond" truecount="2" falsecount="0"/>
+        <line num="22" count="3" type="stmt"/>
+        <line num="23" count="3" type="stmt"/>
+        <line num="26" count="88" type="stmt"/>
+        <line num="27" count="88" type="cond" truecount="2" falsecount="0"/>
+        <line num="28" count="4" type="stmt"/>
+        <line num="29" count="4" type="cond" truecount="2" falsecount="0"/>
+        <line num="30" count="3" type="stmt"/>
+        <line num="33" count="84" type="cond" truecount="2" falsecount="0"/>
+        <line num="34" count="80" type="stmt"/>
+        <line num="37" count="4" type="stmt"/>
+        <line num="40" count="67" type="stmt"/>
+        <line num="41" count="67" type="cond" truecount="2" falsecount="0"/>
+        <line num="43" count="66" type="cond" truecount="2" falsecount="0"/>
+        <line num="44" count="66" type="stmt"/>
+        <line num="46" count="66" type="cond" truecount="4" falsecount="0"/>
+        <line num="48" count="67" type="stmt"/>
+        <line num="52" count="5" type="cond" truecount="2" falsecount="0"/>
+        <line num="53" count="4" type="cond" truecount="1" falsecount="1"/>
+        <line num="56" count="4" type="cond" truecount="2" falsecount="0"/>
+        <line num="57" count="3" type="cond" truecount="2" falsecount="0"/>
+      </file>
+      <file name="bank.ts" path="/home/user/daily-drill/src/lib/bank.ts">
+        <metrics statements="2" coveredstatements="2" conditionals="0" coveredconditionals="0" methods="2" coveredmethods="2"/>
+        <line num="4" count="1" type="stmt"/>
+        <line num="7" count="867" type="stmt"/>
+      </file>
+      <file name="daily.ts" path="/home/user/daily-drill/src/lib/daily.ts">
+        <metrics statements="16" coveredstatements="16" conditionals="6" coveredconditionals="5" methods="7" coveredmethods="7"/>
+        <line num="7" count="1" type="stmt"/>
+        <line num="10" count="1" type="stmt"/>
+        <line num="21" count="8" type="stmt"/>
+        <line num="22" count="8" type="stmt"/>
+        <line num="23" count="24" type="stmt"/>
+        <line num="25" count="8" type="stmt"/>
+        <line num="26" count="8" type="stmt"/>
+        <line num="27" count="271" type="cond" truecount="2" falsecount="0"/>
+        <line num="28" count="16" type="stmt"/>
+        <line num="30" count="8" type="stmt"/>
+        <line num="39" count="1" type="stmt"/>
+        <line num="40" count="1" type="stmt"/>
+        <line num="42" count="15" type="stmt"/>
+        <line num="47" count="2" type="stmt"/>
+        <line num="49" count="2" type="cond" truecount="3" falsecount="1"/>
+        <line num="50" count="2" type="stmt"/>
+      </file>
+      <file name="dates.ts" path="/home/user/daily-drill/src/lib/dates.ts">
+        <metrics statements="9" coveredstatements="9" conditionals="5" coveredconditionals="4" methods="4" coveredmethods="4"/>
+        <line num="4" count="1" type="stmt"/>
+        <line num="5" count="1" type="stmt"/>
+        <line num="6" count="1" type="stmt"/>
+        <line num="7" count="1" type="stmt"/>
+        <line num="11" count="26" type="stmt"/>
+        <line num="12" count="26" type="cond" truecount="4" falsecount="1"/>
+        <line num="13" count="26" type="stmt"/>
+        <line num="18" count="9" type="stmt"/>
+        <line num="23" count="8" type="stmt"/>
+      </file>
+      <file name="generator.ts" path="/home/user/daily-drill/src/lib/generator.ts">
+        <metrics statements="43" coveredstatements="43" conditionals="2" coveredconditionals="2" methods="14" coveredmethods="14"/>
+        <line num="11" count="2" type="stmt"/>
+        <line num="13" count="213" type="stmt"/>
+        <line num="14" count="213" type="stmt"/>
+        <line num="15" count="213" type="stmt"/>
+        <line num="18" count="209" type="stmt"/>
+        <line num="19" count="209" type="stmt"/>
+        <line num="20" count="209" type="stmt"/>
+        <line num="23" count="189" type="stmt"/>
+        <line num="24" count="189" type="stmt"/>
+        <line num="25" count="189" type="stmt"/>
+        <line num="28" count="232" type="stmt"/>
+        <line num="29" count="232" type="stmt"/>
+        <line num="30" count="232" type="stmt"/>
+        <line num="34" count="2" type="stmt"/>
+        <line num="36" count="192" type="stmt"/>
+        <line num="37" count="192" type="stmt"/>
+        <line num="38" count="192" type="stmt"/>
+        <line num="41" count="208" type="stmt"/>
+        <line num="42" count="208" type="stmt"/>
+        <line num="43" count="208" type="cond" truecount="2" falsecount="0"/>
+        <line num="48" count="224" type="stmt"/>
+        <line num="49" count="224" type="stmt"/>
+        <line num="50" count="224" type="stmt"/>
+        <line num="53" count="218" type="stmt"/>
+        <line num="54" count="218" type="stmt"/>
+        <line num="55" count="218" type="stmt"/>
+        <line num="59" count="2" type="stmt"/>
+        <line num="61" count="178" type="stmt"/>
+        <line num="62" count="178" type="stmt"/>
+        <line num="65" count="154" type="stmt"/>
+        <line num="66" count="154" type="stmt"/>
+        <line num="67" count="154" type="stmt"/>
+        <line num="70" count="169" type="stmt"/>
+        <line num="71" count="169" type="stmt"/>
+        <line num="72" count="169" type="stmt"/>
+        <line num="76" count="158" type="stmt"/>
+        <line num="77" count="158" type="stmt"/>
+        <line num="78" count="158" type="stmt"/>
+        <line num="81" count="183" type="stmt"/>
+        <line num="91" count="183" type="stmt"/>
+        <line num="95" count="2" type="stmt"/>
+        <line num="98" count="2527" type="stmt"/>
+        <line num="99" count="2527" type="stmt"/>
+      </file>
+      <file name="notifications.ts" path="/home/user/daily-drill/src/lib/notifications.ts">
+        <metrics statements="15" coveredstatements="0" conditionals="6" coveredconditionals="0" methods="6" coveredmethods="0"/>
+        <line num="4" count="0" type="stmt"/>
+        <line num="6" count="0" type="stmt"/>
+        <line num="7" count="0" type="stmt"/>
+        <line num="16" count="0" type="cond" truecount="0" falsecount="2"/>
+        <line num="17" count="0" type="stmt"/>
+        <line num="25" count="0" type="stmt"/>
+        <line num="26" count="0" type="stmt"/>
+        <line num="27" count="0" type="cond" truecount="0" falsecount="2"/>
+        <line num="28" count="0" type="stmt"/>
+        <line num="29" count="0" type="stmt"/>
+        <line num="33" count="0" type="cond" truecount="0" falsecount="2"/>
+        <line num="47" count="0" type="stmt"/>
+        <line num="48" count="0" type="stmt"/>
+        <line num="49" count="0" type="stmt"/>
+        <line num="61" count="0" type="stmt"/>
+      </file>
+      <file name="random.ts" path="/home/user/daily-drill/src/lib/random.ts">
+        <metrics statements="20" coveredstatements="20" conditionals="2" coveredconditionals="2" methods="6" coveredmethods="6"/>
+        <line num="9" count="22" type="stmt"/>
+        <line num="10" count="22" type="stmt"/>
+        <line num="11" count="8975" type="stmt"/>
+        <line num="12" count="8975" type="stmt"/>
+        <line num="13" count="8975" type="stmt"/>
+        <line num="14" count="8975" type="stmt"/>
+        <line num="15" count="8975" type="stmt"/>
+        <line num="21" count="14" type="stmt"/>
+        <line num="22" count="14" type="stmt"/>
+        <line num="23" count="189" type="stmt"/>
+        <line num="24" count="189" type="stmt"/>
+        <line num="26" count="14" type="stmt"/>
+        <line num="31" count="4465" type="stmt"/>
+        <line num="35" count="3273" type="cond" truecount="2" falsecount="0"/>
+        <line num="36" count="3272" type="stmt"/>
+        <line num="41" count="2" type="stmt"/>
+        <line num="42" count="2" type="stmt"/>
+        <line num="43" count="20" type="stmt"/>
+        <line num="44" count="20" type="stmt"/>
+        <line num="46" count="2" type="stmt"/>
+      </file>
+      <file name="stats.ts" path="/home/user/daily-drill/src/lib/stats.ts">
+        <metrics statements="7" coveredstatements="7" conditionals="4" coveredconditionals="4" methods="4" coveredmethods="4"/>
+        <line num="12" count="2" type="stmt"/>
+        <line num="13" count="2" type="stmt"/>
+        <line num="14" count="2" type="stmt"/>
+        <line num="23" count="8" type="stmt"/>
+        <line num="24" count="8" type="cond" truecount="2" falsecount="0"/>
+        <line num="25" count="1" type="stmt"/>
+        <line num="26" count="1" type="stmt"/>
+      </file>
+      <file name="streak.ts" path="/home/user/daily-drill/src/lib/streak.ts">
+        <metrics statements="9" coveredstatements="9" conditionals="10" coveredconditionals="10" methods="3" coveredmethods="3"/>
+        <line num="10" count="2" type="stmt"/>
+        <line num="14" count="8" type="cond" truecount="2" falsecount="0"/>
+        <line num="15" count="7" type="cond" truecount="2" falsecount="0"/>
+        <line num="16" count="7" type="cond" truecount="2" falsecount="0"/>
+        <line num="17" count="7" type="stmt"/>
+        <line num="25" count="4" type="cond" truecount="2" falsecount="0"/>
+        <line num="26" count="3" type="stmt"/>
+        <line num="27" count="3" type="cond" truecount="2" falsecount="0"/>
+        <line num="31" count="2" type="stmt"/>
+      </file>
+      <file name="types.ts" path="/home/user/daily-drill/src/lib/types.ts">
+        <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+        <line num="28" count="1" type="stmt"/>
+      </file>
+    </package>
+    <package name="state">
+      <metrics statements="4" coveredstatements="4" conditionals="6" coveredconditionals="6" methods="1" coveredmethods="1"/>
+      <file name="model.ts" path="/home/user/daily-drill/src/state/model.ts">
+        <metrics statements="4" coveredstatements="4" conditionals="6" coveredconditionals="6" methods="1" coveredmethods="1"/>
+        <line num="24" count="1" type="stmt"/>
+        <line num="34" count="3" type="cond" truecount="4" falsecount="0"/>
+        <line num="35" count="1" type="stmt"/>
+        <line num="36" count="1" type="stmt"/>
+      </file>
+    </package>
+  </project>
+</coverage>

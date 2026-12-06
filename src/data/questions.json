@@ -1,0 +1,445 @@
+[
+  {
+    "id": "q-die-ev",
+    "track": "quant",
+    "difficulty": 1,
+    "prompt": "What is the expected value of one roll of a fair six-sided die?",
+    "answer": 3.5,
+    "explanation": "(1+2+3+4+5+6)/6 = 21/6 = 3.5."
+  },
+  {
+    "id": "q-first-six",
+    "track": "quant",
+    "difficulty": 1,
+    "prompt": "On average, how many rolls of a fair die does it take to roll the first 6?",
+    "answer": 6,
+    "explanation": "Geometric distribution with p = 1/6, so the expected wait is 1/p = 6."
+  },
+  {
+    "id": "q-first-head",
+    "track": "quant",
+    "difficulty": 1,
+    "prompt": "On average, how many flips of a fair coin until the first heads?",
+    "answer": 2,
+    "explanation": "Geometric with p = 1/2, so 1/p = 2."
+  },
+  {
+    "id": "q-three-coins",
+    "track": "quant",
+    "difficulty": 1,
+    "prompt": "You flip 3 fair coins. What is the probability of exactly 2 heads?",
+    "answer": 0.375,
+    "answerText": "3/8 = 0.375",
+    "tolerance": 0.001,
+    "explanation": "C(3,2)/2³ = 3/8."
+  },
+  {
+    "id": "q-handshakes",
+    "track": "quant",
+    "difficulty": 1,
+    "prompt": "10 people each shake hands once with everyone else. How many handshakes?",
+    "answer": 45,
+    "explanation": "C(10,2) = 10·9/2 = 45."
+  },
+  {
+    "id": "q-sum-100",
+    "track": "quant",
+    "difficulty": 1,
+    "prompt": "What is 1 + 2 + 3 + … + 100?",
+    "answer": 5050,
+    "explanation": "n(n+1)/2 = 100·101/2 = 5050."
+  },
+  {
+    "id": "q-at-least-one-six",
+    "track": "quant",
+    "difficulty": 2,
+    "prompt": "You roll two fair dice. What is the probability that at least one shows a 6?",
+    "answer": 0.3055555555555556,
+    "answerText": "11/36 ≈ 0.306",
+    "tolerance": 0.002,
+    "explanation": "1 − P(no six) = 1 − (5/6)² = 11/36."
+  },
+  {
+    "id": "q-two-aces",
+    "track": "quant",
+    "difficulty": 2,
+    "prompt": "You draw 2 cards without replacement from a standard deck. What is the probability both are aces?",
+    "answer": 0.004524886877828055,
+    "answerText": "1/221 ≈ 0.0045",
+    "tolerance": 0.0001,
+    "explanation": "(4/52)·(3/51) = 12/2652 = 1/221."
+  },
+  {
+    "id": "q-level",
+    "track": "quant",
+    "difficulty": 2,
+    "prompt": "How many distinct arrangements are there of the letters in LEVEL?",
+    "answer": 30,
+    "explanation": "5! / (2!·2!) = 120/4 = 30, dividing out the repeated L's and E's."
+  },
+  {
+    "id": "q-clock",
+    "track": "quant",
+    "difficulty": 2,
+    "prompt": "What is the smaller angle between the hour and minute hands at 3:15?",
+    "answer": 7.5,
+    "tolerance": 0.01,
+    "unit": "°",
+    "explanation": "Minute hand at 90°. Hour hand at 90° + 15·0.5° = 97.5°. Difference 7.5°."
+  },
+  {
+    "id": "q-trailing-zeros",
+    "track": "quant",
+    "difficulty": 2,
+    "prompt": "How many trailing zeros does 100! have?",
+    "answer": 24,
+    "explanation": "Count factors of 5: ⌊100/5⌋ + ⌊100/25⌋ = 20 + 4 = 24."
+  },
+  {
+    "id": "q-fixed-points",
+    "track": "quant",
+    "difficulty": 2,
+    "prompt": "10 people throw their hats in a pile and each grabs one at random. What is the expected number of people who get their own hat?",
+    "answer": 1,
+    "explanation": "Linearity of expectation: each person has a 1/10 chance, and 10 · 1/10 = 1."
+  },
+  {
+    "id": "q-hh",
+    "track": "quant",
+    "difficulty": 3,
+    "prompt": "On average, how many fair coin flips until you see two heads in a row?",
+    "answer": 6,
+    "explanation": "Let E be the expected flips from scratch. E = ½(1 + E) + ¼(2 + E) + ¼·2, which gives E = 6."
+  },
+  {
+    "id": "q-reroll",
+    "track": "quant",
+    "difficulty": 3,
+    "prompt": "You roll a die and win its face value in dollars. After the first roll you may reroll once, but must keep the second roll. What is the game worth?",
+    "answer": 4.25,
+    "tolerance": 0.001,
+    "unit": "$",
+    "explanation": "Reroll if the first roll is 1–3, since 3.5 is the expected reroll. EV = ½·5 + ½·3.5 = 4.25."
+  },
+  {
+    "id": "q-max-two-dice",
+    "track": "quant",
+    "difficulty": 3,
+    "prompt": "What is the expected value of the maximum of two fair dice?",
+    "answer": 4.472222222222222,
+    "answerText": "161/36 ≈ 4.47",
+    "tolerance": 0.01,
+    "explanation": "P(max = k) = (2k−1)/36. Σ k(2k−1)/36 = 161/36."
+  },
+  {
+    "id": "q-triangle",
+    "track": "quant",
+    "difficulty": 3,
+    "prompt": "A stick is broken at two uniformly random points. What is the probability the three pieces form a triangle?",
+    "answer": 0.25,
+    "answerText": "1/4",
+    "tolerance": 0.001,
+    "explanation": "No piece may exceed half the stick. That region is 1/4 of the sample space."
+  },
+  {
+    "id": "q-bayes",
+    "track": "quant",
+    "difficulty": 3,
+    "prompt": "A disease affects 1% of people. A test is 99% accurate for both sick and healthy people. You test positive. What is the probability you have the disease?",
+    "answer": 0.5,
+    "answerText": "0.5 (50%)",
+    "tolerance": 0.001,
+    "explanation": "P(+) = 0.01·0.99 + 0.99·0.01. True positives are exactly half of that, so the answer is 50%."
+  },
+  {
+    "id": "q-birthday",
+    "track": "quant",
+    "difficulty": 3,
+    "prompt": "What is the smallest number of people needed for a better than 50% chance that two share a birthday (365 days)?",
+    "answer": 23,
+    "explanation": "1 − Π(365−k)/365 first exceeds 0.5 at n = 23 (≈ 50.7%)."
+  },
+  {
+    "id": "f-compound",
+    "track": "finance",
+    "difficulty": 1,
+    "prompt": "$1,000 is invested at 10% a year, compounded annually. What is it worth after 2 years?",
+    "answer": 1210,
+    "unit": "$",
+    "explanation": "1000 · 1.1² = 1210."
+  },
+  {
+    "id": "f-rule-72",
+    "track": "finance",
+    "difficulty": 1,
+    "prompt": "Using the Rule of 72, roughly how many years does money take to double at 8% a year?",
+    "answer": 9,
+    "unit": "years",
+    "explanation": "72 / 8 = 9 years."
+  },
+  {
+    "id": "f-gross-margin",
+    "track": "finance",
+    "difficulty": 1,
+    "prompt": "Revenue is $100m and cost of goods sold is $60m. What is the gross margin?",
+    "answer": 40,
+    "unit": "%",
+    "explanation": "(100 − 60) / 100 = 40%."
+  },
+  {
+    "id": "f-pe",
+    "track": "finance",
+    "difficulty": 1,
+    "prompt": "A stock trades at $50 with earnings per share of $2.50. What is its P/E ratio?",
+    "answer": 20,
+    "explanation": "50 / 2.5 = 20."
+  },
+  {
+    "id": "f-ebitda",
+    "track": "finance",
+    "difficulty": 1,
+    "prompt": "EBIT is $80m and depreciation and amortization is $20m. What is EBITDA?",
+    "answer": 100,
+    "unit": "$m",
+    "explanation": "EBITDA = EBIT + D&A = 80 + 20 = 100."
+  },
+  {
+    "id": "f-pv",
+    "track": "finance",
+    "difficulty": 1,
+    "prompt": "What is the present value of $1,100 received in one year at a 10% discount rate?",
+    "answer": 1000,
+    "unit": "$",
+    "explanation": "1100 / 1.1 = 1000."
+  },
+  {
+    "id": "f-ev",
+    "track": "finance",
+    "difficulty": 2,
+    "prompt": "A company has a market cap of $500m, $200m of debt and $50m of cash. What is its enterprise value?",
+    "answer": 650,
+    "unit": "$m",
+    "explanation": "EV = equity + debt − cash = 500 + 200 − 50 = 650."
+  },
+  {
+    "id": "f-up-down",
+    "track": "finance",
+    "difficulty": 2,
+    "prompt": "A stock rises 50% and then falls 50%. What is the total percentage change?",
+    "answer": -25,
+    "unit": "%",
+    "explanation": "1.5 · 0.5 = 0.75, so −25%."
+  },
+  {
+    "id": "f-total-return",
+    "track": "finance",
+    "difficulty": 2,
+    "prompt": "You buy a stock at $40, receive a $2 dividend, and sell at $46. What is your total return?",
+    "answer": 20,
+    "unit": "%",
+    "explanation": "(46 − 40 + 2) / 40 = 8/40 = 20%."
+  },
+  {
+    "id": "f-current-ratio",
+    "track": "finance",
+    "difficulty": 2,
+    "prompt": "Current assets are $300m and current liabilities are $150m. What is the current ratio?",
+    "answer": 2,
+    "explanation": "300 / 150 = 2."
+  },
+  {
+    "id": "f-perpetuity",
+    "track": "finance",
+    "difficulty": 2,
+    "prompt": "What is the value of a perpetuity paying $100 a year at a 5% discount rate?",
+    "answer": 2000,
+    "unit": "$",
+    "explanation": "PV = C / r = 100 / 0.05 = 2000."
+  },
+  {
+    "id": "f-zero-coupon",
+    "track": "finance",
+    "difficulty": 2,
+    "prompt": "What is the price of a 1-year zero-coupon bond with $1,000 face value and a 5% yield? (Nearest dollar)",
+    "answer": 952.3809523809523,
+    "answerText": "≈ $952",
+    "tolerance": 1,
+    "unit": "$",
+    "explanation": "1000 / 1.05 ≈ 952.38."
+  },
+  {
+    "id": "f-depreciation",
+    "track": "finance",
+    "difficulty": 3,
+    "prompt": "Depreciation rises by $10 and the tax rate is 25%. By how much does net income change?",
+    "answer": -7.5,
+    "tolerance": 0.001,
+    "unit": "$",
+    "explanation": "Pre-tax income falls by 10, taxes fall by 2.5, so net income falls by 7.5."
+  },
+  {
+    "id": "f-depreciation-cash",
+    "track": "finance",
+    "difficulty": 3,
+    "prompt": "Depreciation rises by $10 and the tax rate is 25%. By how much does cash change (ignoring timing)?",
+    "answer": 2.5,
+    "tolerance": 0.001,
+    "unit": "$",
+    "explanation": "Net income falls 7.5, but the 10 of depreciation is added back as non-cash: +2.5 from the tax shield."
+  },
+  {
+    "id": "f-growing-perp",
+    "track": "finance",
+    "difficulty": 3,
+    "prompt": "Next year's cash flow is $100. It grows 5% a year forever, and the discount rate is 10%. What is it worth today?",
+    "answer": 2000,
+    "unit": "$",
+    "explanation": "Gordon growth: C / (r − g) = 100 / 0.05 = 2000."
+  },
+  {
+    "id": "f-wacc",
+    "track": "finance",
+    "difficulty": 3,
+    "prompt": "A firm is 60% equity at a 10% cost and 40% debt at a 5% pre-tax cost. The tax rate is 25%. What is its WACC?",
+    "answer": 7.5,
+    "tolerance": 0.001,
+    "unit": "%",
+    "explanation": "0.6·10% + 0.4·5%·(1 − 0.25) = 6% + 1.5% = 7.5%."
+  },
+  {
+    "id": "s-hex",
+    "track": "swe",
+    "difficulty": 1,
+    "prompt": "What is 0xFF in decimal?",
+    "answer": 255,
+    "explanation": "F = 15, so 15·16 + 15 = 255."
+  },
+  {
+    "id": "s-binary",
+    "track": "swe",
+    "difficulty": 1,
+    "prompt": "What is binary 101101 in decimal?",
+    "answer": 45,
+    "explanation": "32 + 8 + 4 + 1 = 45."
+  },
+  {
+    "id": "s-int8",
+    "track": "swe",
+    "difficulty": 1,
+    "prompt": "What is the largest value a signed 8-bit integer can hold?",
+    "answer": 127,
+    "explanation": "Two's complement range is −2⁷ to 2⁷ − 1, so −128 to 127."
+  },
+  {
+    "id": "s-uint16",
+    "track": "swe",
+    "difficulty": 1,
+    "prompt": "How many distinct values can a 16-bit unsigned integer represent?",
+    "answer": 65536,
+    "explanation": "2¹⁶ = 65,536."
+  },
+  {
+    "id": "s-subsets",
+    "track": "swe",
+    "difficulty": 1,
+    "prompt": "How many subsets does a set of 5 elements have (including the empty set)?",
+    "answer": 32,
+    "explanation": "Each element is in or out, so 2⁵ = 32."
+  },
+  {
+    "id": "s-xor",
+    "track": "swe",
+    "difficulty": 1,
+    "prompt": "What is 7 XOR 5?",
+    "answer": 2,
+    "explanation": "111 ⊕ 101 = 010 = 2."
+  },
+  {
+    "id": "s-halving",
+    "track": "swe",
+    "difficulty": 2,
+    "prompt": "How many times can you halve 1,024 before reaching 1? (This is why binary search is O(log n).)",
+    "answer": 10,
+    "explanation": "log₂(1024) = 10."
+  },
+  {
+    "id": "s-complete-graph",
+    "track": "swe",
+    "difficulty": 2,
+    "prompt": "How many edges does a complete undirected graph on 6 nodes have?",
+    "answer": 15,
+    "explanation": "C(6,2) = 15."
+  },
+  {
+    "id": "s-tree-nodes",
+    "track": "swe",
+    "difficulty": 2,
+    "prompt": "What is the maximum number of nodes in a binary tree with 4 levels?",
+    "answer": 15,
+    "explanation": "1 + 2 + 4 + 8 = 2⁴ − 1 = 15."
+  },
+  {
+    "id": "s-heap-child",
+    "track": "swe",
+    "difficulty": 2,
+    "prompt": "In a binary heap stored in a 0-indexed array, what is the index of the left child of index 3?",
+    "answer": 7,
+    "explanation": "Left child of i is 2i + 1 = 7."
+  },
+  {
+    "id": "s-nested-loop",
+    "track": "swe",
+    "difficulty": 2,
+    "prompt": "x = 0; for i in 0..4: for j in 0..i−1: x += 1. What is x? (Both ranges inclusive.)",
+    "answer": 10,
+    "explanation": "Inner loop runs i times: 0 + 1 + 2 + 3 + 4 = 10."
+  },
+  {
+    "id": "s-popcount",
+    "track": "swe",
+    "difficulty": 2,
+    "prompt": "How many 1 bits are in the binary form of 200?",
+    "answer": 3,
+    "explanation": "200 = 11001000₂, which has three 1 bits."
+  },
+  {
+    "id": "s-fib",
+    "track": "swe",
+    "difficulty": 3,
+    "prompt": "With F(0) = 0 and F(1) = 1, what is F(10) in the Fibonacci sequence?",
+    "answer": 55,
+    "explanation": "0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55."
+  },
+  {
+    "id": "s-stairs",
+    "track": "swe",
+    "difficulty": 3,
+    "prompt": "How many ways can you climb 5 stairs taking 1 or 2 steps at a time?",
+    "answer": 8,
+    "explanation": "ways(n) = ways(n−1) + ways(n−2): 1, 2, 3, 5, 8."
+  },
+  {
+    "id": "s-grid-paths",
+    "track": "swe",
+    "difficulty": 3,
+    "prompt": "Moving only right or down, how many paths go from the top-left to the bottom-right cell of a 3×3 grid?",
+    "answer": 6,
+    "explanation": "You make 2 rights and 2 downs in any order: C(4,2) = 6."
+  },
+  {
+    "id": "s-bst-height",
+    "track": "swe",
+    "difficulty": 3,
+    "prompt": "What is the minimum number of levels in a binary tree holding 1,000 nodes?",
+    "answer": 10,
+    "explanation": "A tree with k levels holds at most 2ᵏ − 1 nodes. 2⁹ − 1 = 511 < 1000 ≤ 1023 = 2¹⁰ − 1."
+  },
+  {
+    "id": "s-two-pow",
+    "track": "swe",
+    "difficulty": 3,
+    "prompt": "Roughly how many bytes are in 1 GiB, as a power of 2? Give the exponent.",
+    "answer": 30,
+    "explanation": "1 GiB = 1024³ = 2³⁰ bytes."
+  }
+]
