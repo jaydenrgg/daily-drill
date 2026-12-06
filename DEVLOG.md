@@ -2,6 +2,22 @@
 
 Short notes on what changed, what I decided, and what I learned. Newest first.
 
+## 2026-12-06: Stats, adaptive difficulty, leaderboard and sharing
+
+**Built**
+
+- Stats tab, Elo-based adaptive difficulty, a daily leaderboard on Supabase, a Wordle-style share grid, sprint challenges and streak freezes.
+
+**Decisions**
+
+- The daily drill stays level-based, not adaptive. The leaderboard only means something if everyone at a level gets the same questions. Adaptivity lives in practice and the sprint.
+- Leaderboard rules (one score per day, your own only, today only) are enforced by database policies, because anyone can read the app's key.
+- Streak freezes protect long streaks. Losing a 40-day streak to one busy day is the main reason people quit habit apps.
+
+**Next**
+
+- Get 10 testers, then watch the share rate and day-7 retention.
+
 ## 2026-12-06: Profiles, levels and a fairer daily drill
 
 **Built**

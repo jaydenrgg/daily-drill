@@ -107,6 +107,20 @@ describe('practice', () => {
     expect(buildPracticeSet('gametheory', 8, 7, 'beginner').length).toBeGreaterThan(3);
   });
 
+  it('adapts a pack to the rating', () => {
+    const strong = buildPracticeSet('puzzle', 6, 9, 'beginner', 1750);
+    const weak = buildPracticeSet('puzzle', 6, 9, 'advanced', 900);
+    const avg = (qs: { difficulty: number }[]) =>
+      qs.reduce((s, q) => s + q.difficulty, 0) / qs.length;
+    expect(avg(strong)).toBeGreaterThan(avg(weak));
+  });
+
+  it('gives a challenge sprint identical questions for everyone', () => {
+    const a = Array.from({ length: 30 }, (_, i) => sprintQuestion(42, i).prompt);
+    const b = Array.from({ length: 30 }, (_, i) => sprintQuestion(42, i).prompt);
+    expect(a).toEqual(b);
+  });
+
   it('ramps sprint difficulty', () => {
     expect(sprintQuestion(1, 0).difficulty).toBe(1);
     expect(sprintQuestion(1, 30).difficulty).toBeGreaterThanOrEqual(2);

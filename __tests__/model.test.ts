@@ -13,7 +13,10 @@ describe('hydrate', () => {
     expect(data.settings).toEqual(DEFAULT_DATA.settings);
     expect(data.history).toEqual({});
     expect(data.profile).toBeNull();
-    expect(data.version).toBe(2);
+    expect(data.version).toBe(3);
+    expect(data.ratings).toEqual({});
+    expect(data.log).toEqual([]);
+    expect(data.streak.freezes).toBe(0);
   });
 
   it('keeps a saved profile', () => {
