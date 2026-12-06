@@ -12,6 +12,13 @@ describe('hydrate', () => {
     expect(data.streak.best).toBe(7);
     expect(data.settings).toEqual(DEFAULT_DATA.settings);
     expect(data.history).toEqual({});
+    expect(data.profile).toBeNull();
+    expect(data.version).toBe(2);
+  });
+
+  it('keeps a saved profile', () => {
+    const profile = { name: 'Jay', goal: 'quant', level: 'advanced' };
+    expect(hydrate({ profile }).profile).toEqual(profile);
   });
 });
 

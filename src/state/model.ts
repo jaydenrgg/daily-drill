@@ -1,3 +1,4 @@
+import type { Profile } from '@/lib/profile';
 import { EMPTY_STREAK, type StreakState } from '@/lib/streak';
 
 export interface DailyRecord {
@@ -13,7 +14,9 @@ export interface Settings {
 }
 
 export interface AppData {
-  version: 1;
+  version: 2;
+  /** null until the user finishes onboarding. */
+  profile: Profile | null;
   streak: StreakState;
   /** Daily drill results keyed by date ("YYYY-MM-DD"). */
   history: Record<string, DailyRecord>;
@@ -22,7 +25,8 @@ export interface AppData {
 }
 
 export const DEFAULT_DATA: AppData = {
-  version: 1,
+  version: 2,
+  profile: null,
   streak: EMPTY_STREAK,
   history: {},
   sprintBest: 0,
@@ -36,6 +40,8 @@ export function hydrate(stored: unknown): AppData {
   return {
     ...DEFAULT_DATA,
     ...s,
+    version: 2,
+    profile: s.profile ?? null,
     streak: { ...DEFAULT_DATA.streak, ...s.streak },
     settings: { ...DEFAULT_DATA.settings, ...s.settings },
     history: s.history ?? {},

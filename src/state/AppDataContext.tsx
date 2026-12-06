@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 
 import { toDateKey } from '@/lib/dates';
 import { scheduleDailyReminder } from '@/lib/notifications';
+import type { Profile } from '@/lib/profile';
 import { summarize } from '@/lib/stats';
 import { recordCompletion } from '@/lib/streak';
 import type { AttemptResult } from '@/lib/types';
@@ -16,6 +17,7 @@ interface AppDataValue {
   completeDaily: (results: AttemptResult[]) => void;
   recordSprint: (score: number) => void;
   updateSettings: (patch: Partial<Settings>) => void;
+  saveProfile: (profile: Profile) => void;
   resetProgress: () => void;
 }
 
@@ -73,14 +75,27 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     [update],
   );
 
+  const saveProfile = useCallback(
+    (profile: Profile) => update((prev) => ({ ...prev, profile })),
+    [update],
+  );
+
   const resetProgress = useCallback(
-    () => update((prev) => ({ ...DEFAULT_DATA, settings: prev.settings })),
+    () => update((prev) => ({ ...DEFAULT_DATA, profile: prev.profile, settings: prev.settings })),
     [update],
   );
 
   const value = useMemo(
-    () => ({ data, loaded, completeDaily, recordSprint, updateSettings, resetProgress }),
-    [data, loaded, completeDaily, recordSprint, updateSettings, resetProgress],
+    () => ({
+      data,
+      loaded,
+      completeDaily,
+      recordSprint,
+      updateSettings,
+      saveProfile,
+      resetProgress,
+    }),
+    [data, loaded, completeDaily, recordSprint, updateSettings, saveProfile, resetProgress],
   );
 
   return <AppDataContext.Provider value={value}>{children}</AppDataContext.Provider>;

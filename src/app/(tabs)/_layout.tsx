@@ -1,6 +1,7 @@
-import { Tabs } from 'expo-router';
+import { Redirect, Tabs } from 'expo-router';
 import { Text, type ColorValue } from 'react-native';
 
+import { useAppData } from '@/state/AppDataContext';
 import { colors } from '@/theme';
 
 const icon = (glyph: string) =>
@@ -9,6 +10,9 @@ const icon = (glyph: string) =>
   };
 
 export default function TabsLayout() {
+  const { data, loaded } = useAppData();
+  if (loaded && !data.profile) return <Redirect href="/onboarding" />;
+
   return (
     <Tabs
       screenOptions={{

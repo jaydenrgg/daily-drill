@@ -8,19 +8,18 @@ import { Screen } from '@/components/Screen';
 import { SessionSummaryCard } from '@/components/SessionSummaryCard';
 import { buildPracticeSet, sprintQuestion } from '@/lib/daily';
 import { summarize } from '@/lib/stats';
-import { TRACK_LABELS, type AttemptResult } from '@/lib/types';
+import { TRACK_LABELS, type AttemptResult, type BankTrack } from '@/lib/types';
 import { useAppData } from '@/state/AppDataContext';
 import { colors } from '@/theme';
 
 const SPRINT_MS = 120_000;
 const PACK_SIZE = 8;
-const TRACKS = ['quant', 'finance', 'swe'] as const;
-type PackTrack = (typeof TRACKS)[number];
+const TRACKS: readonly BankTrack[] = ['puzzle', 'gametheory', 'quant', 'finance', 'swe'];
 
 export default function SessionScreen() {
   const { mode } = useLocalSearchParams<{ mode: string }>();
   if (mode === 'sprint') return <Sprint />;
-  if (TRACKS.includes(mode as PackTrack)) return <Pack track={mode as PackTrack} />;
+  if (TRACKS.includes(mode as BankTrack)) return <Pack track={mode as BankTrack} />;
   return (
     <Screen>
       <Text style={styles.muted}>Unknown practice mode.</Text>
@@ -28,10 +27,15 @@ export default function SessionScreen() {
   );
 }
 
-function Pack({ track }: { track: PackTrack }) {
+function Pack({ track }: { track: BankTrack }) {
   const router = useRouter();
+  const { data } = useAppData();
+  const level = data.profile?.level;
   const [seed, setSeed] = useState(() => Date.now());
-  const questions = useMemo(() => buildPracticeSet(track, PACK_SIZE, seed), [track, seed]);
+  const questions = useMemo(
+    () => buildPracticeSet(track, PACK_SIZE, seed, level),
+    [track, seed, level],
+  );
   const [results, setResults] = useState<AttemptResult[]>([]);
   const finished = results.length === questions.length;
 
@@ -113,7 +117,7 @@ function Sprint() {
           <QuestionCard
             key={index}
             instant
-            question={sprintQuestion(seed, index)}
+            question={sprintQuestion(seed, index, data.profile?.level)}
             onDone={(correct) => {
               if (correct) setScore((s) => s + 1);
               setIndex((i) => i + 1);
