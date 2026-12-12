@@ -6,6 +6,8 @@ Daily Drill is an iOS and Android app built with React Native and Expo. Every da
 
 ![CI](https://github.com/jaydenrgg/daily-drill/actions/workflows/ci.yml/badge.svg)
 
+**There's a website too:** a Wordle-style daily game at https://jaydenrgg.github.io/daily-drill/. Its code is in [`web/`](web/README.md).
+
 ## Features
 
 - **Profile on first launch.** Name, goal (brain training, quant, finance or software) and level (beginner, intermediate or advanced). The goal orders your practice packs, and the level filters question difficulty everywhere.

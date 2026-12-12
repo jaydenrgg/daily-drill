@@ -2,6 +2,21 @@
 
 Short notes on what changed, what I decided, and what I learned. Newest first.
 
+## 2026-12-12: Website
+
+**Built**
+
+- A Wordle-style website in `web/` (React + TypeScript + Vite): five problems a day (two arithmetic, a brain teaser, problem solving, an interview word problem), scored out of 1,000 for accuracy and speed.
+- 36 puzzle templates that generate fresh numbers every day, each checked against a brute-force solution in the tests.
+- Share grid, a downloadable result image, challenge links, streaks, stats and an archive.
+- A Pro page with pricing and an archive paywall, ready for a waitlist or Stripe link.
+- GitHub Pages deploy workflow.
+
+**Decisions**
+
+- A separate Vite site instead of Expo web: full control over the design, a much lighter page, and link previews. It imports the app's pure logic from `src/lib`, so there's one copy of the answer checker and generators.
+- No server yet. Results live in the browser; accounts and leaderboards come later with Supabase.
+
 ## 2026-12-06: Stats, adaptive difficulty, leaderboard and sharing
 
 **Built**
