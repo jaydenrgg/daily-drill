@@ -22,7 +22,7 @@ describe('dates', () => {
 describe('streak', () => {
   it('starts at 1 on the first completion', () => {
     const s = recordCompletion(EMPTY_STREAK, '2026-12-06');
-    expect(s).toEqual({ current: 1, best: 1, lastCompleted: '2026-12-06' });
+    expect(s).toEqual({ current: 1, best: 1, lastCompleted: '2026-12-06', freezes: 0 });
   });
 
   it('extends on consecutive days', () => {
@@ -38,13 +38,13 @@ describe('streak', () => {
   });
 
   it('resets after a missed day but keeps the best', () => {
-    let s: StreakState = { current: 5, best: 5, lastCompleted: '2026-12-01' };
+    let s: StreakState = { current: 5, best: 5, lastCompleted: '2026-12-01', freezes: 0 };
     s = recordCompletion(s, '2026-12-03');
-    expect(s).toEqual({ current: 1, best: 5, lastCompleted: '2026-12-03' });
+    expect(s).toEqual({ current: 1, best: 5, lastCompleted: '2026-12-03', freezes: 0 });
   });
 
   it('shows the streak until a day is missed', () => {
-    const s: StreakState = { current: 4, best: 4, lastCompleted: '2026-12-05' };
+    const s: StreakState = { current: 4, best: 4, lastCompleted: '2026-12-05', freezes: 0 };
     expect(displayedStreak(s, '2026-12-05')).toBe(4);
     expect(displayedStreak(s, '2026-12-06')).toBe(4);
     expect(displayedStreak(s, '2026-12-07')).toBe(0);
@@ -55,5 +55,39 @@ describe('streak', () => {
     const s = recordCompletion(EMPTY_STREAK, '2026-12-06');
     expect(completedToday(s, '2026-12-06')).toBe(true);
     expect(completedToday(s, '2026-12-07')).toBe(false);
+  });
+
+  it('earns a freeze every 7 days, up to 2', () => {
+    let s: StreakState = EMPTY_STREAK;
+    const start = new Date(2027, 0, 1);
+    for (let i = 0; i < 21; i++) {
+      const d = new Date(start);
+      d.setDate(start.getDate() + i);
+      s = recordCompletion(s, toDateKey(d));
+      if (i === 5) expect(s.freezes).toBe(0);
+      if (i === 6) expect(s.freezes).toBe(1);
+    }
+    expect(s.current).toBe(21);
+    expect(s.freezes).toBe(2);
+  });
+
+  it('spends freezes to cover missed days', () => {
+    const s: StreakState = { current: 10, best: 10, lastCompleted: '2026-12-01', freezes: 2 };
+    expect(displayedStreak(s, '2026-12-04')).toBe(10); // missed the 2nd and 3rd
+    const after = recordCompletion(s, '2026-12-04');
+    expect(after).toEqual({ current: 11, best: 11, lastCompleted: '2026-12-04', freezes: 0 });
+  });
+
+  it('resets when the gap is longer than the freezes cover', () => {
+    const s: StreakState = { current: 10, best: 10, lastCompleted: '2026-12-01', freezes: 1 };
+    expect(displayedStreak(s, '2026-12-04')).toBe(0);
+    expect(recordCompletion(s, '2026-12-04').current).toBe(1);
+    expect(recordCompletion(s, '2026-12-04').freezes).toBe(1);
+  });
+
+  it('handles saves from before freezes existed', () => {
+    const old = { current: 3, best: 3, lastCompleted: '2026-12-01' } as StreakState;
+    expect(recordCompletion(old, '2026-12-02').current).toBe(4);
+    expect(displayedStreak(old, '2026-12-03')).toBe(0);
   });
 });

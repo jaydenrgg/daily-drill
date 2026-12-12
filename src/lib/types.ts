@@ -1,4 +1,7 @@
-export type Track = 'arithmetic' | 'quant' | 'finance' | 'swe';
+export type Track = 'arithmetic' | 'puzzle' | 'gametheory' | 'quant' | 'finance' | 'swe';
+
+/** Tracks that come from the hand-written question bank. */
+export type BankTrack = Exclude<Track, 'arithmetic'>;
 
 export type Difficulty = 1 | 2 | 3;
 
@@ -27,6 +30,8 @@ export interface AttemptResult {
 
 export const TRACK_LABELS: Record<Track, string> = {
   arithmetic: 'Mental Math',
+  puzzle: 'Problem Solving',
+  gametheory: 'Game Theory',
   quant: 'Quant',
   finance: 'Finance',
   swe: 'Software',
