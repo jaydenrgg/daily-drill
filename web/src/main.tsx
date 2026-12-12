@@ -1,7 +1,6 @@
-import '@fontsource-variable/fraunces/full.css';
-import '@fontsource-variable/fraunces/full-italic.css';
-import '@fontsource-variable/jetbrains-mono';
-import '@fontsource-variable/inter-tight';
+import '@fontsource-variable/archivo';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/600.css';
 import './styles.css';
 
 import { StrictMode } from 'react';

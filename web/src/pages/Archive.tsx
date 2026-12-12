@@ -36,7 +36,7 @@ export function Archive({ today, saved }: { today: string; saved: Saved }) {
                   month: 'short',
                 })}
               </small>
-              <span className="n">№{drillNumber(d)}</span>
+              <span className="n">No. {drillNumber(d)}</span>
               <span className="s">
                 {rec?.done
                   ? `${rec.score} pts`
