@@ -24,10 +24,10 @@ function useToday(): string {
   return today;
 }
 
-const NAV: { route: Route; label: string; className?: string }[] = [
+const NAV: { route: Route; label: string; more?: string; className?: string }[] = [
   { route: { page: 'archive' }, label: 'Archive' },
   { route: { page: 'stats' }, label: 'Stats' },
-  { route: { page: 'about' }, label: 'How' },
+  { route: { page: 'about' }, label: 'How', more: ' it works' },
   { route: { page: 'pro' }, label: 'Pro', className: 'pro' },
 ];
 
@@ -77,10 +77,9 @@ export function App() {
             href={href({ page: 'home' })}
             aria-label="Daily Drill, today's drill"
           >
-            <b>
-              Daily <span>Drill</span>
-            </b>
-            <span className="issue">№ {String(drillNumber(today)).padStart(3, '0')}</span>
+            <i aria-hidden="true" />
+            <b>DAILY DRILL</b>
+            <span className="issue">No. {String(drillNumber(today)).padStart(3, '0')}</span>
           </a>
           <nav className="nav" aria-label="Main">
             {NAV.map((n) => (
@@ -91,6 +90,7 @@ export function App() {
                 aria-current={route.page === n.route.page ? 'page' : undefined}
               >
                 {n.label}
+                {n.more && <span className="nav-more">{n.more}</span>}
               </a>
             ))}
           </nav>

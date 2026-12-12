@@ -45,7 +45,7 @@ export function Home({ today, saved, update }: Props) {
         <div className="challenge">
           <div className="big">{challenge.s}</div>
           <p>
-            <b>{challenge.n ?? 'A friend'}</b> scored {challenge.s}/1000 on Drill №
+            <b>{challenge.n ?? 'A friend'}</b> scored {challenge.s}/1000 on Drill No.{' '}
             {drillNumber(challenge.d)}.{' '}
             {challenge.d === today ? (
               'Same five problems. Can you beat it?'
@@ -62,40 +62,39 @@ export function Home({ today, saved, update }: Props) {
       <section className="hero">
         <div>
           <p className="kicker">
-            Drill №{n} ·{' '}
             {new Date().toLocaleDateString('en-GB', {
               weekday: 'long',
               day: 'numeric',
               month: 'long',
-            })}
+            })}{' '}
+            · New set in <Countdown />
           </p>
           <h1 className="display">
             Five problems.
             <br />
-            <em>One shot</em> each.
+            One shot.
             <br />
-            Every day.
+            <em>Every day.</em>
           </h1>
           <p className="lede">
-            A daily workout for the maths that trading desks, banks and tech interviews test: quick
-            arithmetic, a brain teaser, a logic problem and a real interview question. Score points
-            for being right, and more for being fast.
+            Quick arithmetic, a brain teaser, a logic problem and a real interview question. Right
+            answers score. Fast right answers score more.
           </p>
           <div className="cta-row">
             <button className="btn btn-primary btn-lg" onClick={start}>
               Start today's drill <span className="arrow">→</span>
             </button>
             <span className="fine">
-              ~4 minutes · no sign-up
-              {streak > 0 && ` · 🔥 ${streak}-day streak, keep it alive`}
+              ~4 min · no sign-up
+              {streak > 0 && ` · ${streak}-day streak, keep it alive`}
             </span>
           </div>
         </div>
 
-        <div className="card ticket" aria-label="Today's drill">
+        <div className="ticket" aria-label="Today's drill">
           <div className="ticket-head">
-            <b>Today's sheet</b>
-            <span className="fine">№ {String(n).padStart(3, '0')}</span>
+            <b>Today · No. {String(n).padStart(3, '0')}</b>
+            <span>Par</span>
           </div>
           <ol>
             {problems.map((p, i) => (
@@ -106,7 +105,7 @@ export function Home({ today, saved, update }: Props) {
                   {p.category === 'arithmetic' ? (i === 0 ? ' · warm-up' : ' · harder') : ''}
                   <small>{SLOT_NOTES[p.category]}</small>
                 </span>
-                <span className="par">par {p.par}s</span>
+                <span className="par">{p.par}s</span>
               </li>
             ))}
           </ol>
@@ -114,16 +113,14 @@ export function Home({ today, saved, update }: Props) {
             <span>
               Max <b>{problems.length * MAX_PER_PROBLEM}</b> pts
             </span>
-            <span>
-              New sheet in <Countdown />
-            </span>
+            <span>One attempt each</span>
           </div>
         </div>
       </section>
 
       <section className="how" aria-label="How it works">
         <div>
-          <div className="num">i.</div>
+          <div className="num">01</div>
           <h3>One attempt per problem</h3>
           <p>
             No retries, no calculator. Type your answer and commit. Skip if you're stuck: it scores
@@ -131,7 +128,7 @@ export function Home({ today, saved, update }: Props) {
           </p>
         </div>
         <div>
-          <div className="num">ii.</div>
+          <div className="num">02</div>
           <h3>Right first, then fast</h3>
           <p>
             Each problem is worth 200: 100 for the right answer, up to 100 more for speed. Beat par
@@ -139,7 +136,7 @@ export function Home({ today, saved, update }: Props) {
           </p>
         </div>
         <div>
-          <div className="num">iii.</div>
+          <div className="num">03</div>
           <h3>Share the grid, not the answers</h3>
           <p>
             Everyone gets the same five. Post your coloured grid, send a challenge link, and keep

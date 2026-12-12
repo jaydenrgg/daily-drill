@@ -2,6 +2,12 @@
 
 Short notes on what changed, what I decided, and what I learned. Newest first.
 
+## 2026-12-13: Website redesign
+
+- Restyled the website in a "Swiss Cobalt" look: white page, black type, one electric blue, a strict grid, the Archivo and IBM Plex Mono fonts, thin rules and square corners.
+- Chosen from four drafted directions because the first version (cream paper, serif, orange) looked generic.
+- The share image, link preview and favicon match the new look.
+
 ## 2026-12-12: Website
 
 **Built**

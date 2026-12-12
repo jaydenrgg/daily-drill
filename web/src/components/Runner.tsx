@@ -176,7 +176,7 @@ export function Runner({ problems, record, onChange }: Props) {
             <button type="button" className="btn btn-ghost" onClick={() => answer('')}>
               Skip
             </button>
-            <span className="fine" style={{ marginLeft: 'auto' }}>
+            <span className="fine kbd-tip" style={{ marginLeft: 'auto' }}>
               One shot each · <kbd>Enter</kbd> to submit
             </span>
           </div>

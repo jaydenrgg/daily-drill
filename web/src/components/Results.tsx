@@ -170,18 +170,16 @@ export function Results({
         </div>
       )}
 
-      <section className="card report" aria-label="Your result">
+      <section className="report" aria-label="Your result">
         <p className="kicker">
-          Drill №{drillNumber(dateKey)} · {new Date(`${dateKey}T12:00:00`).toDateString()}
+          Drill No. {drillNumber(dateKey)} · {new Date(`${dateKey}T12:00:00`).toDateString()}
         </p>
         <div className="score" aria-label={`${score} points out of 1000`}>
           {shown}
           <small> /1000</small>
         </div>
         <div className="rank">{rank.title}</div>
-        <p className="muted" style={{ margin: '6px 0 0' }}>
-          {rank.blurb}
-        </p>
+        <p className="blurb">{rank.blurb}</p>
 
         <div className="tiles" aria-label={marks.map((m) => MARK_LABEL[m]).join(', ')}>
           {marks.map((m, i) => (
@@ -212,10 +210,7 @@ export function Results({
           <button className="btn" onClick={() => void shareImage()}>
             Share image
           </button>
-          <button
-            className="btn btn-signal"
-            onClick={() => (name ? sendChallenge() : setAskName(true))}
-          >
+          <button className="btn" onClick={() => (name ? sendChallenge() : setAskName(true))}>
             Challenge a friend <span className="arrow">→</span>
           </button>
         </div>

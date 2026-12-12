@@ -36,7 +36,7 @@ export function Play({ date, today, saved, update }: Props) {
   if (!unlocked) {
     return (
       <div className="wrap narrow">
-        <p className="kicker">Drill №{drillNumber(date)} · archive</p>
+        <p className="kicker">Drill No. {drillNumber(date)} · archive</p>
         <h1 className="display">
           This one's in the <em>vault</em>.
         </h1>
@@ -64,7 +64,7 @@ export function Play({ date, today, saved, update }: Props) {
       intro={(start) => (
         <div className="wrap narrow">
           <p className="kicker">
-            Drill №{drillNumber(date)} · {new Date(`${date}T12:00:00`).toDateString()}
+            Drill No. {drillNumber(date)} · {new Date(`${date}T12:00:00`).toDateString()}
           </p>
           <h1 className="display">
             Replay a <em>past</em> drill.
