@@ -46,8 +46,11 @@ export function drillNumber(dateKey: string): number {
 /**
  * Pick a template so that none repeats until every one has been used: the
  * templates are shuffled once per "cycle" of days and handed out in order.
+ * Templates added later (with a `since` date) only join from that date, so
+ * earlier days never change.
  */
-function rotate(templates: Template[], dateKey: string, salt: string): Template {
+export function pickTemplate(all: Template[], dateKey: string, salt: string): Template {
+  const templates = all.filter((t) => !t.since || t.since <= dateKey);
   const day = dayIndex(dateKey);
   const cycle = Math.floor(day / templates.length);
   const order = shuffle(createRng(hashString(`${salt}:${cycle}`)), templates);
@@ -61,7 +64,7 @@ function fromTemplate(
   par: number,
   rng: Rng,
 ): Problem {
-  const puzzle = rotate(templates, dateKey, category)(rng);
+  const puzzle = pickTemplate(templates, dateKey, category)(rng);
   return { ...puzzle, id: `${dateKey}-${category}`, category, par };
 }
 

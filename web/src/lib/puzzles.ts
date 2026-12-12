@@ -6,8 +6,9 @@
  * computed, the answer is always computed too, so it can never be wrong, and
  * the bank never runs out: a template can make thousands of different puzzles.
  *
- * Want to add your own? Copy a template, change the story and the maths, and
- * add a test in puzzles.test.ts that checks the answer for one seed.
+ * Want to add your own? Copy a template, change the story and the maths, wrap
+ * it in addedOn(...) with tomorrow's date or later, add it to the END of its
+ * list, and add a brute-force check in puzzles.test.ts.
  */
 import { pick, randInt, type Rng } from '@shared/random';
 
@@ -25,7 +26,21 @@ export interface Puzzle {
   explanation: string;
 }
 
-export type Template = (rng: Rng) => Puzzle;
+export type Template = ((rng: Rng) => Puzzle) & {
+  /** First day this template may appear ("YYYY-MM-DD"). Set it on every new template. */
+  since?: string;
+};
+
+/**
+ * Wrap a NEW template with the first day it may appear, e.g.
+ *   addedOn('2027-01-05', function myPuzzle(r) { ... })
+ * Use a date after you deploy. Days before it keep exactly the puzzles they
+ * had, so nobody's drill changes halfway through a day and the archive stays
+ * the same.
+ */
+export function addedOn(date: string, template: (rng: Rng) => Puzzle): Template {
+  return Object.assign(template, { since: date });
+}
 
 // ---------- small helpers ----------
 

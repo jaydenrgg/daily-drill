@@ -96,12 +96,15 @@ repeats until all have been used.
 
 **Adding a puzzle (a good first PR):**
 
-1. Copy a template in `src/lib/puzzles.ts` and change the story and maths.
+1. Copy a template in `src/lib/puzzles.ts`, change the story and maths, and
+   wrap it in `addedOn('YYYY-MM-DD', ...)` with a date after you'll deploy.
+   Add it to the end of its list.
 2. Add a brute-force check in `src/lib/puzzles.test.ts` that solves it a
    second way, then run `npm test`.
-3. Changing the template lists changes which puzzle lands on which future day,
-   which is fine. Past days may change too, so avoid it if many people are
-   replaying the archive; adding at the end is safest.
+3. The `addedOn` date matters: days before it keep exactly the puzzles they
+   had, so nobody's drill changes mid-day and saved results still match the
+   archive. Never edit or remove an existing template's maths for the same
+   reason; fix wording only.
 
 **Monthly:** update libraries with `npm outdated` (lists what's old) and
 `npm update` (updates within the allowed ranges), then run the tests.

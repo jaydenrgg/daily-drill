@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildDrill, drillNumber } from './drill';
+import { buildDrill, drillNumber, pickTemplate } from './drill';
+import { addedOn, TEASERS } from './puzzles';
 import { shiftKey } from './storage';
 
 describe('buildDrill', () => {
@@ -31,6 +32,19 @@ describe('buildDrill', () => {
     }
     // Only possible where one shuffled cycle ends and the next begins.
     expect(repeats).toBeLessThan(30);
+  });
+
+  it('a newly added template leaves earlier days untouched', () => {
+    const extra = addedOn('2027-03-01', () => ({ prompt: 'new', answer: 1, explanation: '' }));
+    const grown = [...TEASERS, extra];
+    for (let i = 0; i < 90; i++) {
+      const day = shiftKey('2026-12-01', i);
+      expect(pickTemplate(grown, day, 'teaser')).toBe(pickTemplate(TEASERS, day, 'teaser'));
+    }
+    const later = Array.from({ length: 60 }, (_, i) =>
+      pickTemplate(grown, shiftKey('2027-03-01', i), 'teaser'),
+    );
+    expect(later).toContain(extra);
   });
 
   it('numbers drills from launch day', () => {
