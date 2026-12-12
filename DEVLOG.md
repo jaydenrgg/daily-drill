@@ -2,6 +2,36 @@
 
 Short notes on what changed, what I decided, and what I learned. Newest first.
 
+## 2026-12-06: Stats, adaptive difficulty, leaderboard and sharing
+
+**Built**
+
+- Stats tab, Elo-based adaptive difficulty, a daily leaderboard on Supabase, a Wordle-style share grid, sprint challenges and streak freezes.
+
+**Decisions**
+
+- The daily drill stays level-based, not adaptive. The leaderboard only means something if everyone at a level gets the same questions. Adaptivity lives in practice and the sprint.
+- Leaderboard rules (one score per day, your own only, today only) are enforced by database policies, because anyone can read the app's key.
+- Streak freezes protect long streaks. Losing a 40-day streak to one busy day is the main reason people quit habit apps.
+
+**Next**
+
+- Get 10 testers, then watch the share rate and day-7 retention.
+
+## 2026-12-06: Profiles, levels and a fairer daily drill
+
+**Built**
+
+- First-launch profile: name, goal and level. Goal orders the practice packs, and level filters difficulty everywhere.
+- Optional email and password accounts with Supabase Auth. The app still works offline without them.
+- Rebuilt the daily drill around arithmetic, problem solving and game theory, with 29 new questions.
+
+**Decisions**
+
+- Dropped finance and software questions from the daily drill. Everyone does it, and not everyone knows what NPV or a heap is.
+- Daily questions walk through a fixed shuffle of the pool, so nothing repeats until every question has been seen.
+- Accounts are optional, so a new user can start a drill within seconds of opening the app.
+
 ## 2026-12-06: MVP
 
 **Built**

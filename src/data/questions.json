@@ -441,5 +441,251 @@
     "prompt": "Roughly how many bytes are in 1 GiB, as a power of 2? Give the exponent.",
     "answer": 30,
     "explanation": "1 GiB = 1024³ = 2³⁰ bytes."
+  },
+  {
+    "id": "p-bat-ball",
+    "track": "puzzle",
+    "difficulty": 1,
+    "prompt": "A bat and a ball cost $1.10 together. The bat costs $1.00 more than the ball. How many cents does the ball cost?",
+    "answer": 5,
+    "unit": "cents",
+    "explanation": "If the ball is x, the bat is x + 100. So 2x + 100 = 110, and x = 5 cents. The instinctive answer, 10, is wrong."
+  },
+  {
+    "id": "p-lily",
+    "track": "puzzle",
+    "difficulty": 1,
+    "prompt": "A lily pad patch doubles in size every day. It covers the whole lake on day 48. On what day did it cover half the lake?",
+    "answer": 47,
+    "explanation": "It doubles each day, so it was half the size one day earlier: day 47."
+  },
+  {
+    "id": "p-machines",
+    "track": "puzzle",
+    "difficulty": 1,
+    "prompt": "5 machines make 5 widgets in 5 minutes. How many minutes do 100 machines take to make 100 widgets?",
+    "answer": 5,
+    "unit": "minutes",
+    "explanation": "Each machine makes one widget in 5 minutes, so 100 machines make 100 widgets in the same 5 minutes."
+  },
+  {
+    "id": "p-socks",
+    "track": "puzzle",
+    "difficulty": 1,
+    "prompt": "A dark drawer holds 10 black socks and 10 white socks. How many must you take out to be sure of a matching pair?",
+    "answer": 3,
+    "explanation": "With only two colours, any 3 socks must include two of the same colour (pigeonhole principle)."
+  },
+  {
+    "id": "p-age",
+    "track": "puzzle",
+    "difficulty": 1,
+    "prompt": "In 3 years, Sam will be twice as old as he was 3 years ago. How old is Sam now?",
+    "answer": 9,
+    "unit": "years",
+    "explanation": "x + 3 = 2(x − 3), so x + 3 = 2x − 6, and x = 9."
+  },
+  {
+    "id": "p-fence",
+    "track": "puzzle",
+    "difficulty": 1,
+    "prompt": "A straight 100 m fence has a post every 10 m, including one at each end. How many posts are there?",
+    "answer": 11,
+    "explanation": "100 / 10 = 10 gaps, and 10 gaps need 11 posts. This off-by-one is called the fencepost problem."
+  },
+  {
+    "id": "p-race",
+    "track": "puzzle",
+    "difficulty": 2,
+    "prompt": "In a race, you overtake the runner in 2nd place. What place are you in now?",
+    "answer": 2,
+    "explanation": "You take their place, so you're 2nd, not 1st."
+  },
+  {
+    "id": "p-cube",
+    "track": "puzzle",
+    "difficulty": 2,
+    "prompt": "A 3×3×3 cube is painted on the outside, then cut into 27 small cubes. How many small cubes have exactly 2 painted faces?",
+    "answer": 12,
+    "explanation": "Those are the edge cubes that aren't corners. A cube has 12 edges with 1 such cube each: 12."
+  },
+  {
+    "id": "p-chessboard",
+    "track": "puzzle",
+    "difficulty": 2,
+    "prompt": "How many squares of any size are on an 8×8 chessboard?",
+    "answer": 204,
+    "explanation": "1² + 2² + … + 8² = 204. There are 64 of size 1×1, 49 of 2×2, and so on."
+  },
+  {
+    "id": "p-bird",
+    "track": "puzzle",
+    "difficulty": 2,
+    "prompt": "Two trains 100 km apart head toward each other at 40 km/h and 60 km/h. A bird flies back and forth between them at 80 km/h until they meet. How far does the bird fly?",
+    "answer": 80,
+    "unit": "km",
+    "explanation": "The trains close at 100 km/h, so they meet after 1 hour. The bird flies for 1 hour at 80 km/h: 80 km."
+  },
+  {
+    "id": "p-pages",
+    "track": "puzzle",
+    "difficulty": 2,
+    "prompt": "How many digits do you need to number the pages of a 100-page book?",
+    "answer": 192,
+    "explanation": "Pages 1–9 use 9 digits, 10–99 use 90 × 2 = 180, and page 100 uses 3. Total 192."
+  },
+  {
+    "id": "p-avg-speed",
+    "track": "puzzle",
+    "difficulty": 2,
+    "prompt": "You drive to a town at 30 km/h and back along the same road at 60 km/h. What is your average speed for the round trip?",
+    "answer": 40,
+    "unit": "km/h",
+    "explanation": "For a 60 km trip each way: 2 h there and 1 h back, so 120 km in 3 h = 40 km/h. It isn't 45."
+  },
+  {
+    "id": "p-coins-weigh",
+    "track": "puzzle",
+    "difficulty": 3,
+    "prompt": "You have 9 identical-looking coins, and one is heavier. What is the minimum number of weighings on a balance scale to be sure which one it is?",
+    "answer": 2,
+    "explanation": "Split them into three groups of 3. One weighing finds the heavy group, and a second finds the coin within it. Each weighing has 3 outcomes, and 3² = 9."
+  },
+  {
+    "id": "p-poison",
+    "track": "puzzle",
+    "difficulty": 3,
+    "prompt": "One of 1,000 bottles is poisoned. A test strip shows if any liquid dropped on it contains poison. What is the fewest strips that can find the bottle in a single round of tests?",
+    "answer": 10,
+    "explanation": "Give each bottle a 10-bit number and drop it on the strips matching its 1 bits. The pattern of positive strips spells out the bottle. 2¹⁰ = 1024 ≥ 1000."
+  },
+  {
+    "id": "p-lockers",
+    "track": "puzzle",
+    "difficulty": 3,
+    "prompt": "100 closed lockers. Student 1 opens every locker, student 2 toggles every 2nd, student 3 every 3rd, and so on up to student 100. How many lockers end up open?",
+    "answer": 10,
+    "explanation": "A locker is toggled once per divisor. Only perfect squares have an odd number of divisors: 1, 4, 9, …, 100. That is 10 lockers."
+  },
+  {
+    "id": "p-overlap",
+    "track": "puzzle",
+    "difficulty": 3,
+    "prompt": "How many times do the hour and minute hands of a clock overlap in 12 hours?",
+    "answer": 11,
+    "explanation": "The minute hand gains a full lap on the hour hand every 12/11 hours, so they overlap 11 times in 12 hours."
+  },
+  {
+    "id": "p-digit-sum",
+    "track": "puzzle",
+    "difficulty": 3,
+    "prompt": "What is the sum of all the digits in the numbers from 1 to 99?",
+    "answer": 900,
+    "explanation": "Each digit 0–9 appears 10 times in the units place (450). Digits 1–9 appear 10 times each in the tens place (450). Total 900."
+  },
+  {
+    "id": "p-monty",
+    "track": "puzzle",
+    "difficulty": 3,
+    "prompt": "In the Monty Hall game, you pick 1 of 3 doors. The host, who knows where the car is, opens another door showing a goat. What is your probability of winning if you switch?",
+    "answer": 0.6666666666666666,
+    "answerText": "2/3 ≈ 0.667",
+    "tolerance": 0.01,
+    "explanation": "Your first pick is right 1/3 of the time, so switching wins the other 2/3."
+  },
+  {
+    "id": "g-prisoners",
+    "track": "gametheory",
+    "difficulty": 1,
+    "prompt": "Prisoner's dilemma: if both stay silent, each gets 1 year. If both confess, each gets 5 years. If only one confesses, they go free and the other gets 10. Each acts only in self-interest. How many years does each serve?",
+    "answer": 5,
+    "unit": "years",
+    "explanation": "Confessing is better for you whatever the other does (0 < 1 and 5 < 10). So both confess and each serves 5 years, even though staying silent would have been better for both."
+  },
+  {
+    "id": "g-ultimatum",
+    "track": "gametheory",
+    "difficulty": 1,
+    "prompt": "Ultimatum game: you propose how to split $100 in whole dollars. The other player accepts any offer above $0, or else neither of you gets anything. What do you offer to maximise your share?",
+    "answer": 1,
+    "unit": "$",
+    "explanation": "A purely rational responder prefers $1 to nothing, so the lowest positive offer, $1, is accepted. Real people often reject unfair offers."
+  },
+  {
+    "id": "g-nim-10",
+    "track": "gametheory",
+    "difficulty": 1,
+    "prompt": "There are 10 stones. Players take turns removing 1, 2 or 3, and whoever takes the last stone wins. You go first. How many should you take?",
+    "answer": 2,
+    "explanation": "Leave your opponent a multiple of 4. Take 2 to leave 8. Whatever they take (k), you take 4 − k, until you take the last stone."
+  },
+  {
+    "id": "g-count-21",
+    "track": "gametheory",
+    "difficulty": 2,
+    "prompt": "Two players count up from 1. On each turn a player says the next 1, 2 or 3 numbers. Whoever says 21 wins. You go first. How many numbers should you say?",
+    "answer": 1,
+    "explanation": "Winning numbers are 21, 17, 13, 9, 5, 1, which are 4 apart. Say just \"1\", then always land on the next one."
+  },
+  {
+    "id": "g-two-thirds",
+    "track": "gametheory",
+    "difficulty": 2,
+    "prompt": "Everyone picks a number from 0 to 100. The winner is closest to two-thirds of the average. If everyone is perfectly rational and knows the others are too, what number does everyone pick?",
+    "answer": 0,
+    "explanation": "No one should pick above 66.7, so no one should pick above 44.4, and so on. Repeating this logic drives the answer to 0, the Nash equilibrium."
+  },
+  {
+    "id": "g-second-price",
+    "track": "gametheory",
+    "difficulty": 2,
+    "prompt": "In a sealed-bid second-price auction, the highest bidder wins but pays the second-highest bid. The item is worth $70 to you. What should you bid?",
+    "answer": 70,
+    "unit": "$",
+    "explanation": "Bidding your true value is a dominant strategy. Bidding more risks overpaying, and bidding less risks losing an auction you'd have been happy to win."
+  },
+  {
+    "id": "g-pennies",
+    "track": "gametheory",
+    "difficulty": 2,
+    "prompt": "Matching pennies: you win if both coins match, and your opponent wins if they differ. In equilibrium, with what probability do you play heads?",
+    "answer": 0.5,
+    "answerText": "0.5",
+    "tolerance": 0.001,
+    "explanation": "Any bias would be exploited, so both players randomise 50/50."
+  },
+  {
+    "id": "g-two-piles",
+    "track": "gametheory",
+    "difficulty": 2,
+    "prompt": "Two piles of 3 and 5 stones. On each turn you take any number of stones from one pile, and whoever takes the last stone wins. How many stones should you take from the pile of 5?",
+    "answer": 2,
+    "explanation": "Make the piles equal (3 and 3). Then copy your opponent's moves on the other pile until you take the last stone."
+  },
+  {
+    "id": "g-mixed",
+    "track": "gametheory",
+    "difficulty": 3,
+    "prompt": "Row chooses Up or Down, and Column chooses Left or Right. Row's payoffs are Up/Left 3, Up/Right 0, Down/Left 0, Down/Right 1. With what probability must Column play Left to make Row indifferent?",
+    "answer": 0.25,
+    "answerText": "1/4",
+    "tolerance": 0.001,
+    "explanation": "If Column plays Left with probability q, Up pays 3q and Down pays 1 − q. Setting 3q = 1 − q gives q = 1/4."
+  },
+  {
+    "id": "g-pirates",
+    "track": "gametheory",
+    "difficulty": 3,
+    "prompt": "5 pirates ranked by seniority split 100 coins. The most senior proposes a split, and everyone votes. If at least half accept, it passes, otherwise the proposer is thrown overboard. Pirates are rational and greedy. How many coins does the most senior pirate keep?",
+    "answer": 98,
+    "explanation": "Work backwards from 2 pirates. The senior pirate buys the 2 votes it needs with 1 coin each, from pirates who'd get nothing otherwise: 98, 0, 1, 0, 1."
+  },
+  {
+    "id": "g-nim-345",
+    "track": "gametheory",
+    "difficulty": 3,
+    "prompt": "Nim with piles of 3, 4 and 5. On each turn you take any number from one pile, and whoever takes the last stone wins. How many stones should you take from the pile of 3?",
+    "answer": 2,
+    "explanation": "3 XOR 4 XOR 5 = 2. Leave a position with XOR 0: take 2 to make the piles 1, 4, 5, and 1 XOR 4 XOR 5 = 0."
   }
 ]
