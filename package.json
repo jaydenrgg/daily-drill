@@ -48,6 +48,10 @@
       "src/lib/**/*.ts",
       "src/state/model.ts",
       "src/components/QuestionCard.tsx"
+    ],
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "<rootDir>/web/"
     ]
   }
 }
