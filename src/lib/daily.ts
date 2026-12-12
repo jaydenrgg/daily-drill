@@ -3,6 +3,7 @@ import { dayIndex } from './dates';
 import { generateArithmetic } from './generator';
 import { difficultiesFor, warmupDifficulties, type Level } from './profile';
 import { createRng, hashString, shuffle } from './random';
+import { adaptiveDifficulty, pickAdaptive } from './rating';
 import type { BankTrack, Question } from './types';
 
 export const DAILY_SIZE = 5;
@@ -37,14 +38,23 @@ export function buildDailyDrill(dateKey: string, level: Level = 'intermediate'):
 /** Smallest pool we accept before widening to every difficulty. */
 const MIN_POOL = 4;
 
-/** A shuffled practice pack for one track, filtered to the user's level. */
+/**
+ * A practice pack for one track. With a rating it adapts: questions near the
+ * player's rating are most likely. Otherwise it filters to the level.
+ */
 export function buildPracticeSet(
   track: BankTrack,
   size: number,
   seed: number,
   level?: Level,
+  rating?: number,
 ): Question[] {
   const rng = createRng(seed);
+  if (rating !== undefined) {
+    return pickAdaptive(rng, questionsForTrack(track), rating, size).sort(
+      (a, b) => a.difficulty - b.difficulty,
+    );
+  }
   let pool = level ? questionsForTrack(track, difficultiesFor(level)) : questionsForTrack(track);
   if (pool.length < MIN_POOL) pool = questionsForTrack(track);
   return shuffle(rng, pool)
@@ -52,14 +62,23 @@ export function buildPracticeSet(
     .sort((a, b) => a.difficulty - b.difficulty);
 }
 
-/** An endless stream of arithmetic for the sprint mode, ramping with the level. */
+/**
+ * An endless stream of arithmetic for the sprint. With a rating it adapts to
+ * the player. Without one it follows a fixed ramp for the level, so a friend
+ * challenge gives both players exactly the same questions.
+ */
 export function sprintQuestion(
   seed: number,
   index: number,
   level: Level = 'intermediate',
+  rating?: number,
 ): Question {
   const rng = createRng(hashString(`sprint:${seed}:${index}`));
+  const id = `sprint-${seed}-${index}`;
+  if (rating !== undefined && index >= 3) {
+    return generateArithmetic(rng, adaptiveDifficulty(rng, rating), id);
+  }
   const [first, middle, last] = warmupDifficulties(level);
   const difficulty = index < 5 ? first : index < 15 ? middle : last;
-  return generateArithmetic(rng, difficulty, `sprint-${seed}-${index}`);
+  return generateArithmetic(rng, difficulty, id);
 }

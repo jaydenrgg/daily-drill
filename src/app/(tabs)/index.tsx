@@ -1,5 +1,6 @@
+import { Link } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Share, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
@@ -8,14 +9,16 @@ import { Screen } from '@/components/Screen';
 import { SessionSummaryCard } from '@/components/SessionSummaryCard';
 import { buildDailyDrill } from '@/lib/daily';
 import { daysBetween, toDateKey } from '@/lib/dates';
+import { formatShareText, drillNumber } from '@/lib/share';
 import { summarize } from '@/lib/stats';
 import { completedToday, displayedStreak } from '@/lib/streak';
 import type { AttemptResult } from '@/lib/types';
 import { useAppData } from '@/state/AppDataContext';
+import type { DailyRecord } from '@/state/model';
 import { colors, spacing } from '@/theme';
 
 export default function TodayScreen() {
-  const { data, loaded, completeDaily } = useAppData();
+  const { data, loaded, completeDaily, recordAttempt } = useAppData();
   const today = toDateKey(new Date());
   const level = data.profile?.level ?? 'intermediate';
   const questions = useMemo(() => buildDailyDrill(today, level), [today, level]);
@@ -30,6 +33,7 @@ export default function TodayScreen() {
   const onAnswer = (correct: boolean, ms: number) => {
     const current = results ?? [];
     const question = questions[current.length]!;
+    recordAttempt(question, correct, ms);
     const next = [...current, { questionId: question.id, correct, ms }];
     if (next.length === questions.length) {
       completeDaily(next);
@@ -39,10 +43,18 @@ export default function TodayScreen() {
     }
   };
 
+  const share = () => {
+    if (!record) return;
+    const marks = record.marks ?? toResults(record).map((r) => r.correct);
+    Share.share({
+      message: formatShareText({ dateKey: today, level, marks, totalMs: record.totalMs, streak }),
+    }).catch(() => {});
+  };
+
   return (
     <Screen>
       <Text style={styles.h1}>{data.profile ? `Hi, ${data.profile.name}` : 'Daily Drill'}</Text>
-      <StreakBanner streak={streak} best={data.streak.best} />
+      <StreakBanner streak={streak} best={data.streak.best} freezes={data.streak.freezes ?? 0} />
 
       {results !== null ? (
         <QuestionCard
@@ -55,8 +67,15 @@ export default function TodayScreen() {
         <>
           <SessionSummaryCard
             summary={summarize(toResults(record))}
-            title="Today's drill: done ✅"
+            title={`Drill #${drillNumber(today)}: done ✅`}
           />
+          {record.marks ? (
+            <Text style={styles.grid}>{record.marks.map((m) => (m ? '🟩' : '🟥')).join(' ')}</Text>
+          ) : null}
+          <Button label="Share result" onPress={share} testID="share-daily" />
+          <Link href="/leaderboard" asChild>
+            <Button label="See today's leaderboard" variant="secondary" />
+          </Link>
           <Text style={styles.muted}>
             A new drill unlocks at midnight. Want more? Try Practice.
           </Text>
@@ -78,22 +97,32 @@ export default function TodayScreen() {
 }
 
 /** Turn a stored day record back into the shape `summarize` expects. */
-function toResults(r: { correct: number; total: number; totalMs: number }): AttemptResult[] {
+function toResults(r: DailyRecord): AttemptResult[] {
   return Array.from({ length: r.total }, (_, i) => ({
     questionId: String(i),
-    correct: i < r.correct,
+    correct: r.marks ? (r.marks[i] ?? false) : i < r.correct,
     ms: r.totalMs / r.total,
   }));
 }
 
-function StreakBanner({ streak, best }: { streak: number; best: number }) {
+function StreakBanner({
+  streak,
+  best,
+  freezes,
+}: {
+  streak: number;
+  best: number;
+  freezes: number;
+}) {
   return (
     <Card style={styles.streak}>
       <View>
         <Text style={styles.streakValue} testID="streak-count">
           🔥 {streak}
         </Text>
-        <Text style={styles.muted}>day streak</Text>
+        <Text style={styles.muted}>
+          day streak{freezes > 0 ? ` · 🧊 ${freezes} freeze${freezes > 1 ? 's' : ''}` : ''}
+        </Text>
       </View>
       <View style={styles.right}>
         <Text style={styles.bestValue}>{best}</Text>
@@ -141,6 +170,7 @@ const styles = StyleSheet.create({
   right: { alignItems: 'flex-end' },
   bestValue: { color: colors.warning, fontSize: 24, fontWeight: '700' },
   startCard: { gap: spacing.md },
+  grid: { fontSize: 28, textAlign: 'center', letterSpacing: 2 },
   cardTitle: { color: colors.text, fontSize: 20, fontWeight: '700' },
   week: { flexDirection: 'row', justifyContent: 'space-between' },
   day: { alignItems: 'center', gap: 6 },

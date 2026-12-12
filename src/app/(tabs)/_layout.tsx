@@ -24,6 +24,7 @@ export default function TabsLayout() {
     >
       <Tabs.Screen name="index" options={{ title: 'Today', tabBarIcon: icon('◎') }} />
       <Tabs.Screen name="practice" options={{ title: 'Practice', tabBarIcon: icon('∑') }} />
+      <Tabs.Screen name="stats" options={{ title: 'Stats', tabBarIcon: icon('▤') }} />
       <Tabs.Screen name="settings" options={{ title: 'Settings', tabBarIcon: icon('⚙') }} />
     </Tabs>
   );

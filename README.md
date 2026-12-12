@@ -15,6 +15,10 @@ Daily Drill is an iOS and Android app built with React Native and Expo. Every da
 - **Daily reminder.** A local notification at a time you choose, whose text mentions your current streak.
 - **Practice packs.** 80 hand-written questions across problem solving, game theory, quant (probability, expected value), finance (valuation, accounting, time value of money) and software (bits, complexity, data structures), each with a worked explanation.
 - **2-minute sprint.** Endless procedurally generated arithmetic that ramps in difficulty, modelled on trading-firm speed tests. Tracks your best score.
+- **Stats.** Per-topic accuracy, speed and rating, a 28-day heatmap, and your weakest topic.
+- **Adaptive difficulty.** An Elo rating per topic picks questions you have about a 60% chance of getting right, and suggests a level change when you outgrow yours.
+- **Daily leaderboard.** Ranked by most correct, then fastest, for each level.
+- **Built to be shared.** A spoiler-free Wordle-style result grid, numbered drills, sprint challenges that give a friend your exact questions, and streak freezes so one missed day doesn't kill a long streak.
 - **Flexible answers.** Type `3/8`, `0.375` or `37.5%` and all are marked correct for a probability. `$1,210` works too.
 
 ## Run it on your phone
@@ -39,6 +43,8 @@ Reminders use local notifications, which work inside Expo Go on both platforms.
 
 The publishable key is designed to ship inside apps. Never put the secret key in the app.
 
+4. For the leaderboard, open **SQL Editor** in the dashboard and run [`supabase/migrations/0001_daily_scores.sql`](supabase/migrations/0001_daily_scores.sql). It creates the `daily_scores` table and the Row Level Security policies that stop anyone faking or editing scores.
+
 ## How it works
 
 ```
@@ -47,7 +53,10 @@ src/
     onboarding.tsx     First-launch profile: name, goal, level, optional account
     (tabs)/index.tsx   Today: daily drill, streak, week strip
     (tabs)/practice.tsx
-    (tabs)/settings.tsx  Reminder time, reset
+    (tabs)/stats.tsx   Ratings, accuracy, heatmap
+    (tabs)/settings.tsx  Profile, account, reminder time, reset
+    leaderboard.tsx    Today's ranking per level
+    challenge.tsx      Opened from a friend's sprint challenge link
     session/[mode].tsx Interview packs and the sprint
   components/          QuestionCard (timer, input, feedback), Card, Button
   lib/                 Pure, framework-free logic (fully unit tested)
@@ -58,6 +67,9 @@ src/
     streak.ts          Streak rules on local calendar days
     notifications.ts   Daily reminder scheduling
     profile.ts         Levels, goals, validation
+    rating.ts          Elo ratings and adaptive question selection
+    leaderboard.ts     Submit and rank daily scores
+    share.ts           Wordle-style share text and challenge messages
     supabase.ts        Optional auth client (null when not configured)
   data/questions.json  Curated interview question bank
   state/               App data model, AsyncStorage persistence, React context
@@ -71,6 +83,9 @@ src/
 - **Logic separated from UI.** All rules (streaks, answer checking, question generation) live in `src/lib` as pure functions with no React or Expo imports. That makes them easy to test and portable to a backend later.
 - **Generated questions are checked independently.** The generator test parses each prompt and evaluates it separately, so a bug in the generator can't hide behind its own answer. It runs 1,500 generated questions per test run.
 - **Streaks use local calendar days.** Dates are stored as `YYYY-MM-DD` keys in the user's time zone, and day gaps are computed in UTC to avoid daylight-saving errors.
+- **Elo for adaptive difficulty.** Each answer is a "match" between you and a question rated by difficulty. Questions are picked where you have about a 60% chance, which is hard enough to learn from but not so hard it's discouraging.
+- **The database enforces the rules.** The app's Supabase key is public by design, so Row Level Security policies, not app code, guarantee that people can only submit their own score, once a day, for today.
+- **Designed to spread.** A shared puzzle with a number (#6), a result you can post without spoilers, and challenges that are fair because both players get identical questions.
 - **Versioned, forgiving storage.** Saved data carries a version, and loading merges it over defaults so new fields never break an older install.
 
 ## Development
@@ -88,15 +103,13 @@ CI runs typecheck, lint, formatting, tests with coverage, and an iOS and Android
 
 - [x] **MVP:** daily drill, timer, streaks, daily reminder, interview packs, sprint
 - [x] Profiles, levels, optional accounts, and a problem-solving and game theory daily drill
-- [ ] Stats screen: accuracy and speed by topic over time
-- [ ] Adaptive difficulty with an Elo-style rating per topic
-- [ ] Accounts and a daily leaderboard (Supabase)
+- [x] Stats, adaptive difficulty, daily leaderboard, share grid, challenges, streak freezes
 - [ ] Full 80-in-8 timed test mode
 - [ ] App Store and Google Play release
 
 ## Dev log
 
-See [DEVLOG.md](DEVLOG.md) for what I built each week and what I learned.
+See [DEVLOG.md](DEVLOG.md) for what I built each week and what I learned, and [CHANGELOG.md](CHANGELOG.md) for every release.
 
 ## License
 
